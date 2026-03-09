@@ -1,0 +1,1896 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Guidelines</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --dark:       #141413;
+    --light:      #faf9f5;
+    --mid-gray:   #b0aea5;
+    --light-gray: #e8e6dc;
+    --orange:     #d97757;
+    --blue:       #6a9bcc;
+    --green:      #788c5d;
+    --orange-tint:#f4d3c7;
+    --heading-font: 'Poppins', Arial, sans-serif;
+    --body-font:    'Lora', Georgia, serif;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--light);
+    color: var(--dark);
+    font-family: var(--body-font);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    position: fixed;
+    top: 0; left: 0;
+    width: 260px;
+    height: 100vh;
+    background: var(--dark);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    border-right: 1px solid rgba(250,249,245,0.06);
+    overflow-y: auto;
+  }
+
+  .sidebar-logo {
+    padding: 36px 28px 24px;
+    border-bottom: 1px solid rgba(250,249,245,0.08);
+  }
+
+  .logo-mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 6px;
+  }
+
+  .logo-diamond {
+    width: 32px; height: 32px;
+    background: var(--orange);
+    transform: rotate(45deg);
+    flex-shrink: 0;
+    position: relative;
+  }
+
+  .logo-diamond::after {
+    content:'';
+    position: absolute;
+    inset: 6px;
+    background: var(--dark);
+    transform: none;
+  }
+
+  .logo-name {
+    font-family: var(--heading-font);
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--light);
+    letter-spacing: -0.3px;
+  }
+
+  .logo-tagline {
+    font-family: var(--body-font);
+    font-size: 11px;
+    color: var(--mid-gray);
+    letter-spacing: 0.05em;
+    padding-left: 44px;
+  }
+
+  .sidebar-nav {
+    padding: 24px 0;
+    flex: 1;
+  }
+
+  .nav-section-label {
+    font-family: var(--heading-font);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    padding: 12px 28px 6px;
+  }
+
+  .nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 28px;
+    color: rgba(250,249,245,0.55);
+    text-decoration: none;
+    font-family: var(--heading-font);
+    font-size: 13px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    border-left: 3px solid transparent;
+    position: relative;
+  }
+
+  .nav-item:hover {
+    color: var(--light);
+    background: rgba(250,249,245,0.04);
+  }
+
+  .nav-item.active {
+    color: var(--orange);
+    border-left-color: var(--orange);
+    background: rgba(217,119,87,0.08);
+  }
+
+  .nav-icon {
+    width: 16px; height: 16px;
+    opacity: 0.7;
+    flex-shrink: 0;
+  }
+
+  .sidebar-footer {
+    padding: 20px 28px;
+    border-top: 1px solid rgba(250,249,245,0.08);
+    font-size: 11px;
+    color: var(--mid-gray);
+    font-family: var(--body-font);
+  }
+
+  .version-badge {
+    display: inline-block;
+    background: rgba(217,119,87,0.18);
+    color: var(--orange);
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 8px;
+    border-radius: 20px;
+    margin-bottom: 6px;
+  }
+
+  /* ── MAIN CONTENT ── */
+  .main {
+    margin-left: 260px;
+    min-height: 100vh;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(250,249,245,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--light-gray);
+    padding: 0 48px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .topbar-breadcrumb {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--mid-gray);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .topbar-breadcrumb span { color: var(--dark); }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 16px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.18s ease;
+    text-decoration: none;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary {
+    background: var(--orange);
+    color: var(--light);
+  }
+
+  .btn-primary:hover {
+    background: #c9673f;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 16px rgba(217,119,87,0.35);
+  }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--dark);
+    border: 1.5px solid var(--light-gray);
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--mid-gray);
+    background: var(--light-gray);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    color: var(--mid-gray);
+    padding: 8px 10px;
+  }
+
+  .btn-ghost:hover { color: var(--dark); }
+
+  /* ── SECTIONS ── */
+  .section {
+    display: none;
+    animation: fadeUp 0.35s ease both;
+  }
+
+  .section.active { display: block; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── HERO SECTION ── */
+  .hero {
+    background: var(--dark);
+    padding: 80px 48px 72px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; right: -80px;
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(217,119,87,0.12) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: 200px;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(106,155,204,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 24px; height: 2px;
+    background: var(--orange);
+  }
+
+  .hero h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(42px, 5vw, 64px);
+    font-weight: 800;
+    color: var(--light);
+    line-height: 1.08;
+    letter-spacing: -1.5px;
+    margin-bottom: 20px;
+    max-width: 640px;
+  }
+
+  .hero h1 em {
+    font-style: normal;
+    color: var(--orange);
+  }
+
+  .hero-sub {
+    font-family: var(--body-font);
+    font-size: 17px;
+    color: rgba(250,249,245,0.55);
+    max-width: 480px;
+    line-height: 1.65;
+    margin-bottom: 36px;
+  }
+
+  .hero-meta {
+    display: flex;
+    gap: 32px;
+    flex-wrap: wrap;
+  }
+
+  .hero-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .hero-stat-value {
+    font-family: var(--heading-font);
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--light);
+  }
+
+  .hero-stat-label {
+    font-family: var(--body-font);
+    font-size: 11px;
+    color: var(--mid-gray);
+    letter-spacing: 0.05em;
+  }
+
+  .hero-accent-bar {
+    position: absolute;
+    bottom: 0; left: 0;
+    height: 4px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--orange) 0%, var(--blue) 50%, var(--green) 100%);
+  }
+
+  /* ── CONTENT AREA ── */
+  .content-area {
+    padding: 48px;
+  }
+
+  /* ── SECTION HEADER ── */
+  .section-header {
+    margin-bottom: 40px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .section-header h2 {
+    font-family: var(--heading-font);
+    font-size: 30px;
+    font-weight: 800;
+    color: var(--dark);
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+
+  .section-header p {
+    font-family: var(--body-font);
+    font-size: 15px;
+    color: var(--mid-gray);
+  }
+
+  /* ── GRID ── */
+  .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+
+  /* ── CARD ── */
+  .card {
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    padding: 28px;
+    transition: all 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .card:hover {
+    border-color: var(--mid-gray);
+    box-shadow: 0 8px 32px rgba(20,20,19,0.08);
+    transform: translateY(-2px);
+  }
+
+  .card-title {
+    font-family: var(--heading-font);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+    letter-spacing: -0.2px;
+  }
+
+  .card-sub {
+    font-family: var(--body-font);
+    font-size: 12px;
+    color: var(--mid-gray);
+    margin-bottom: 16px;
+  }
+
+  /* ── COLOR PALETTE ── */
+  .color-swatch {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid var(--light-gray);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+
+  .color-swatch:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(20,20,19,0.12);
+  }
+
+  .swatch-block {
+    height: 100px;
+    display: flex;
+    align-items: flex-end;
+    padding: 12px;
+  }
+
+  .swatch-copy {
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(4px);
+    border-radius: 4px;
+    padding: 3px 8px;
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    opacity: 0;
+    transition: opacity 0.18s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .color-swatch:hover .swatch-copy { opacity: 1; }
+
+  .swatch-info {
+    padding: 14px 16px;
+    background: #fff;
+  }
+
+  .swatch-name {
+    font-family: var(--heading-font);
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .swatch-hex {
+    font-family: 'Courier New', monospace;
+    font-size: 11px;
+    color: var(--mid-gray);
+  }
+
+  .swatch-role {
+    font-family: var(--body-font);
+    font-size: 11px;
+    color: var(--mid-gray);
+    margin-top: 4px;
+    font-style: italic;
+  }
+
+  /* ── TYPOGRAPHY SECTION ── */
+  .type-specimen {
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .type-specimen-header {
+    padding: 20px 28px;
+    background: var(--dark);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .type-specimen-header span {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+  }
+
+  .type-label {
+    background: rgba(250,249,245,0.08);
+    color: var(--light);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+  }
+
+  .type-specimen-body { padding: 32px 28px; }
+
+  .type-row {
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--light-gray);
+  }
+
+  .type-row:last-child { border-bottom: none; }
+
+  .type-meta {
+    width: 120px;
+    flex-shrink: 0;
+  }
+
+  .type-meta-name {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .type-meta-spec {
+    font-family: var(--body-font);
+    font-size: 10px;
+    color: var(--mid-gray);
+  }
+
+  .type-example { flex: 1; }
+
+  /* ── USAGE RULE CARDS ── */
+  .rule-card {
+    display: flex;
+    gap: 16px;
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    padding: 20px;
+    transition: all 0.2s ease;
+  }
+
+  .rule-card:hover {
+    border-color: var(--orange);
+    box-shadow: 0 4px 20px rgba(217,119,87,0.1);
+  }
+
+  .rule-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    margin-top: 5px;
+  }
+
+  .rule-text {
+    font-family: var(--body-font);
+    font-size: 14px;
+    color: var(--dark);
+    line-height: 1.55;
+  }
+
+  .rule-text strong {
+    font-family: var(--heading-font);
+    font-weight: 700;
+    font-size: 13px;
+    display: block;
+    margin-bottom: 3px;
+    color: var(--dark);
+  }
+
+  /* ── LOGO SECTION ── */
+  .logo-variant {
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .logo-display {
+    padding: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 160px;
+  }
+
+  .logo-display-dark { background: var(--dark); }
+  .logo-display-light { background: var(--light); }
+  .logo-display-orange { background: var(--orange); }
+
+  .logo-label {
+    padding: 14px 20px;
+    background: #fff;
+    border-top: 1px solid var(--light-gray);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo-label-name {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--dark);
+  }
+
+  /* ── DOWNLOAD ASSETS ── */
+  .asset-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 24px;
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-radius: 10px;
+    transition: all 0.18s;
+    margin-bottom: 10px;
+  }
+
+  .asset-row:hover {
+    border-color: var(--mid-gray);
+    background: var(--light);
+  }
+
+  .asset-info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .asset-icon {
+    width: 40px; height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+  }
+
+  .asset-name {
+    font-family: var(--heading-font);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 2px;
+  }
+
+  .asset-meta {
+    font-family: var(--body-font);
+    font-size: 12px;
+    color: var(--mid-gray);
+  }
+
+  /* ── CODE BLOCK ── */
+  .code-block {
+    background: var(--dark);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 16px 0;
+  }
+
+  .code-header {
+    padding: 12px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid rgba(250,249,245,0.08);
+  }
+
+  .code-lang {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mid-gray);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .code-copy-btn {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mid-gray);
+    background: transparent;
+    border: 1px solid rgba(250,249,245,0.12);
+    padding: 4px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.18s;
+  }
+
+  .code-copy-btn:hover {
+    color: var(--light);
+    border-color: rgba(250,249,245,0.3);
+  }
+
+  pre {
+    padding: 20px;
+    overflow-x: auto;
+    font-family: 'Courier New', monospace;
+    font-size: 12.5px;
+    line-height: 1.7;
+    color: rgba(250,249,245,0.82);
+  }
+
+  .token-key    { color: var(--blue); }
+  .token-string { color: var(--orange); }
+  .token-comment{ color: var(--mid-gray); font-style: italic; }
+
+  /* ── DO / DON'T ── */
+  .do-dont {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0;
+  }
+
+  .do-box, .dont-box {
+    border-radius: 10px;
+    overflow: hidden;
+  }
+
+  .do-header {
+    padding: 10px 16px;
+    background: rgba(120,140,93,0.15);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--green);
+    border: 1px solid rgba(120,140,93,0.25);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .dont-header {
+    padding: 10px 16px;
+    background: rgba(217,119,87,0.1);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+    border: 1px solid rgba(217,119,87,0.2);
+    border-bottom: none;
+    border-radius: 10px 10px 0 0;
+  }
+
+  .do-body, .dont-body {
+    padding: 16px;
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+    font-family: var(--body-font);
+    font-size: 13px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ── TABS ── */
+  .tabs {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 24px;
+    background: var(--light-gray);
+    padding: 4px;
+    border-radius: 8px;
+    width: fit-content;
+  }
+
+  .tab {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: none;
+    background: transparent;
+    color: var(--mid-gray);
+    transition: all 0.18s;
+  }
+
+  .tab.active {
+    background: #fff;
+    color: var(--dark);
+    box-shadow: 0 1px 4px rgba(20,20,19,0.1);
+  }
+
+  .tab-panel { display: none; }
+  .tab-panel.active { display: block; }
+
+  /* ── TOAST ── */
+  .toast {
+    position: fixed;
+    bottom: 28px;
+    right: 28px;
+    background: var(--dark);
+    color: var(--light);
+    font-family: var(--heading-font);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 12px 20px;
+    border-radius: 8px;
+    border-left: 3px solid var(--orange);
+    box-shadow: 0 8px 32px rgba(20,20,19,0.25);
+    transform: translateY(80px);
+    opacity: 0;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    z-index: 1000;
+    pointer-events: none;
+  }
+
+  .toast.show { transform: translateY(0); opacity: 1; }
+
+  /* ── SEARCH ── */
+  .search-bar {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #fff;
+    border: 1.5px solid var(--light-gray);
+    border-radius: 8px;
+    padding: 8px 16px;
+    min-width: 220px;
+    transition: border-color 0.18s;
+  }
+
+  .search-bar:focus-within { border-color: var(--orange); }
+
+  .search-bar input {
+    border: none;
+    outline: none;
+    font-family: var(--body-font);
+    font-size: 13px;
+    color: var(--dark);
+    background: transparent;
+    width: 100%;
+  }
+
+  .search-bar input::placeholder { color: var(--mid-gray); }
+
+  /* ── ACCENT CYCLING DEMO ── */
+  .accent-cycle {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 20px 24px;
+    background: var(--dark);
+    border-radius: 10px;
+    margin: 16px 0;
+  }
+
+  .accent-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+
+  .cycle-label {
+    font-family: var(--heading-font);
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--mid-gray);
+    margin-left: 8px;
+    letter-spacing: 0.08em;
+  }
+
+  .cycle-arrow {
+    color: rgba(250,249,245,0.2);
+    font-size: 12px;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: var(--light-gray);
+    border-left: 4px solid var(--orange);
+    border-radius: 0 8px 8px 0;
+    padding: 16px 20px;
+    margin: 20px 0;
+  }
+
+  .callout-title {
+    font-family: var(--heading-font);
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--orange);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+
+  .callout-body {
+    font-family: var(--body-font);
+    font-size: 13.5px;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ── OVERVIEW CARDS ── */
+  .overview-card {
+    background: #fff;
+    border: 1px solid var(--light-gray);
+    border-radius: 12px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.22s ease;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .overview-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 3px;
+  }
+
+  .overview-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 40px rgba(20,20,19,0.1);
+  }
+
+  .overview-card-icon {
+    width: 44px; height: 44px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .overview-card h3 {
+    font-family: var(--heading-font);
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--dark);
+    margin-bottom: 6px;
+  }
+
+  .overview-card p {
+    font-family: var(--body-font);
+    font-size: 13px;
+    color: var(--mid-gray);
+    line-height: 1.55;
+  }
+
+  .overview-card-arrow {
+    position: absolute;
+    bottom: 20px; right: 20px;
+    opacity: 0;
+    transition: opacity 0.18s, transform 0.18s;
+    color: var(--mid-gray);
+    font-size: 18px;
+  }
+
+  .overview-card:hover .overview-card-arrow {
+    opacity: 1;
+    transform: translateX(3px);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    .sidebar { transform: translateX(-260px); transition: transform 0.3s ease; }
+    .sidebar.open { transform: translateX(0); }
+    .main { margin-left: 0; }
+    .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+    .do-dont { grid-template-columns: 1fr; }
+  }
+
+  /* ── TAG ── */
+  .tag {
+    display: inline-block;
+    font-family: var(--heading-font);
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 20px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .tag-primary   { background: rgba(217,119,87,0.12); color: var(--orange); }
+  .tag-secondary { background: rgba(106,155,204,0.12); color: var(--blue); }
+  .tag-tertiary  { background: rgba(120,140,93,0.12); color: var(--green); }
+  .tag-neutral   { background: var(--light-gray); color: var(--mid-gray); }
+
+  /* scroll fine styling */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--dark); }
+  ::-webkit-scrollbar-thumb { background: rgba(250,249,245,0.15); border-radius: 3px; }
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="logo-mark">
+      <div class="logo-diamond"></div>
+      <span class="logo-name">Brand OS</span>
+    </div>
+    <div class="logo-tagline">Brand Guidelines v2.1</div>
+  </div>
+
+  <nav class="sidebar-nav">
+    <div class="nav-section-label">Guidelines</div>
+    <a class="nav-item active" onclick="navigate('overview', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+      Overview
+    </a>
+    <a class="nav-item" onclick="navigate('colors', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4.5 4.5"/></svg>
+      Color Palette
+    </a>
+    <a class="nav-item" onclick="navigate('typography', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+      Typography
+    </a>
+    <a class="nav-item" onclick="navigate('logo', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polygon points="12,2 15.09,8.26 22,9.27 17,14.14 18.18,21.02 12,17.77 5.82,21.02 7,14.14 2,9.27 8.91,8.26"/></svg>
+      Logo Usage
+    </a>
+
+    <div class="nav-section-label" style="margin-top:12px">Application</div>
+    <a class="nav-item" onclick="navigate('presentations', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      Presentations
+    </a>
+    <a class="nav-item" onclick="navigate('documents', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+      Documents
+    </a>
+    <a class="nav-item" onclick="navigate('spreadsheets', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>
+      Spreadsheets
+    </a>
+
+    <div class="nav-section-label" style="margin-top:12px">Resources</div>
+    <a class="nav-item" onclick="navigate('assets', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Asset Downloads
+    </a>
+    <a class="nav-item" onclick="navigate('tokens', this)">
+      <svg class="nav-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      Design Tokens
+    </a>
+  </nav>
+
+  <div class="sidebar-footer">
+    <div class="version-badge">v2.1.0</div>
+    <div>Last updated Mar 2026</div>
+  </div>
+</aside>
+
+<!-- MAIN -->
+<main class="main">
+
+  <!-- TOP BAR -->
+  <div class="topbar">
+    <div class="topbar-breadcrumb">
+      Brand Guidelines <span id="breadcrumb-current">/ Overview</span>
+    </div>
+    <div class="topbar-actions">
+      <div class="search-bar">
+        <svg width="14" height="14" fill="none" viewBox="0 0 24 24" stroke="#b0aea5" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="text" placeholder="Search guidelines…">
+      </div>
+      <button class="btn btn-secondary" onclick="shareLink()">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        Share
+      </button>
+      <button class="btn btn-primary" onclick="downloadAll()">
+        <svg width="13" height="13" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Download All
+      </button>
+    </div>
+  </div>
+
+  <!-- ═══════════ OVERVIEW ═══════════ -->
+  <div class="section active" id="sec-overview">
+    <div class="hero">
+      <div class="hero-eyebrow">Brand Identity System</div>
+      <h1>Build with <em>consistency</em>, communicate with clarity.</h1>
+      <p class="hero-sub">Everything your team needs to represent our brand — colors, type, logos, and application rules — all in one place.</p>
+      <div class="hero-meta">
+        <div class="hero-stat"><span class="hero-stat-value">7</span><span class="hero-stat-label">Brand Colors</span></div>
+        <div class="hero-stat"><span class="hero-stat-value">2</span><span class="hero-stat-label">Typefaces</span></div>
+        <div class="hero-stat"><span class="hero-stat-value">3</span><span class="hero-stat-label">Format Guides</span></div>
+        <div class="hero-stat"><span class="hero-stat-value">12</span><span class="hero-stat-label">Asset Files</span></div>
+      </div>
+      <div class="hero-accent-bar"></div>
+    </div>
+
+    <div class="content-area">
+      <div class="grid-3" style="margin-bottom:36px">
+        <div class="overview-card" onclick="navigate('colors', document.querySelector('[onclick*=colors]'))" style="--card-color: var(--orange)">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--orange)"></div>
+          <div class="overview-card-icon" style="background:rgba(217,119,87,0.1)">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#d97757" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l4.5 4.5"/></svg>
+          </div>
+          <h3>Color Palette</h3>
+          <p>7 core colors with usage rules, contrast guidance, and copy-ready hex values.</p>
+          <span class="overview-card-arrow">→</span>
+        </div>
+        <div class="overview-card" onclick="navigate('typography', document.querySelector('[onclick*=typography]'))">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--blue)"></div>
+          <div class="overview-card-icon" style="background:rgba(106,155,204,0.1)">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#6a9bcc" stroke-width="2"><path d="M4 7V4h16v3M9 20h6M12 4v16"/></svg>
+          </div>
+          <h3>Typography</h3>
+          <p>Poppins for headings, Lora for body — with scale and application rules.</p>
+          <span class="overview-card-arrow">→</span>
+        </div>
+        <div class="overview-card" onclick="navigate('assets', document.querySelector('[onclick*=assets]'))">
+          <div style="position:absolute;top:0;left:0;right:0;height:3px;background:var(--green)"></div>
+          <div class="overview-card-icon" style="background:rgba(120,140,93,0.1)">
+            <svg width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="#788c5d" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          </div>
+          <h3>Asset Downloads</h3>
+          <p>Logo files, font packages, and template files ready for immediate use.</p>
+          <span class="overview-card-arrow">→</span>
+        </div>
+      </div>
+
+      <div class="callout">
+        <div class="callout-title">📌 Quick Start for New Team Members</div>
+        <div class="callout-body">Start with <strong>Color Palette</strong> and <strong>Typography</strong>, then review the format guide most relevant to your role (Presentations, Documents, or Spreadsheets). Download the asset pack from <strong>Asset Downloads</strong> before your first project.</div>
+      </div>
+
+      <div style="margin-top:32px">
+        <h3 style="font-family:var(--heading-font);font-weight:700;font-size:16px;margin-bottom:12px;color:var(--dark)">Accent Color Cycling Order</h3>
+        <p style="font-family:var(--body-font);font-size:13.5px;color:var(--mid-gray);margin-bottom:12px">When multiple accent colors are needed, always follow this sequence:</p>
+        <div class="accent-cycle">
+          <div class="accent-dot" style="background:#d97757"></div>
+          <span style="font-family:var(--heading-font);font-size:11px;font-weight:700;color:rgba(250,249,245,0.7)">Orange</span>
+          <span class="cycle-arrow">→</span>
+          <div class="accent-dot" style="background:#6a9bcc"></div>
+          <span style="font-family:var(--heading-font);font-size:11px;font-weight:700;color:rgba(250,249,245,0.7)">Blue</span>
+          <span class="cycle-arrow">→</span>
+          <div class="accent-dot" style="background:#788c5d"></div>
+          <span style="font-family:var(--heading-font);font-size:11px;font-weight:700;color:rgba(250,249,245,0.7)">Green</span>
+          <span class="cycle-arrow">→</span>
+          <div class="accent-dot" style="background:#d97757"></div>
+          <span style="font-family:var(--heading-font);font-size:11px;font-weight:700;color:rgba(250,249,245,0.7)">repeat</span>
+          <span class="cycle-label">CHARTS · ICON SERIES · SHAPE SEQUENCES</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ COLORS ═══════════ -->
+  <div class="section" id="sec-colors">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Color Palette</h2>
+        <p>Seven core tokens that define every surface, text, and accent in our brand. Click any swatch to copy its hex value.</p>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray);margin-bottom:16px">Foundation</h3>
+      <div class="grid-4" style="margin-bottom:32px">
+        <div class="color-swatch" onclick="copyHex('#141413','Dark')">
+          <div class="swatch-block" style="background:#141413">
+            <button class="swatch-copy">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Dark</div>
+            <div class="swatch-hex">#141413</div>
+            <div class="swatch-role">Primary text · dark backgrounds</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyHex('#faf9f5','Light')">
+          <div class="swatch-block" style="background:#faf9f5;border-bottom:1px solid #e8e6dc">
+            <button class="swatch-copy" style="color:#141413;background:rgba(0,0,0,0.08)">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Light</div>
+            <div class="swatch-hex">#faf9f5</div>
+            <div class="swatch-role">Light backgrounds · text on dark</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyHex('#b0aea5','Mid Gray')">
+          <div class="swatch-block" style="background:#b0aea5">
+            <button class="swatch-copy">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Mid Gray</div>
+            <div class="swatch-hex">#b0aea5</div>
+            <div class="swatch-role">Captions · supporting elements</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyHex('#e8e6dc','Light Gray')">
+          <div class="swatch-block" style="background:#e8e6dc">
+            <button class="swatch-copy" style="color:#141413;background:rgba(0,0,0,0.08)">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div class="swatch-name">Light Gray</div>
+            <div class="swatch-hex">#e8e6dc</div>
+            <div class="swatch-role">Dividers · alternating rows</div>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray);margin-bottom:16px">Accents <span style="font-weight:400;color:var(--mid-gray);letter-spacing:0">· cycling order: Orange → Blue → Green</span></h3>
+      <div class="grid-3" style="margin-bottom:40px">
+        <div class="color-swatch" onclick="copyHex('#d97757','Orange')">
+          <div class="swatch-block" style="background:#d97757;height:140px">
+            <button class="swatch-copy">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <div class="swatch-name">Orange</div>
+              <span class="tag tag-primary">Primary Accent</span>
+            </div>
+            <div class="swatch-hex">#d97757</div>
+            <div class="swatch-role">CTAs · key highlights · accent shapes</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyHex('#6a9bcc','Blue')">
+          <div class="swatch-block" style="background:#6a9bcc;height:140px">
+            <button class="swatch-copy">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <div class="swatch-name">Blue</div>
+              <span class="tag tag-secondary">Secondary Accent</span>
+            </div>
+            <div class="swatch-hex">#6a9bcc</div>
+            <div class="swatch-role">Charts · icons · links</div>
+          </div>
+        </div>
+        <div class="color-swatch" onclick="copyHex('#788c5d','Green')">
+          <div class="swatch-block" style="background:#788c5d;height:140px">
+            <button class="swatch-copy">Copy hex</button>
+          </div>
+          <div class="swatch-info">
+            <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:4px">
+              <div class="swatch-name">Green</div>
+              <span class="tag tag-tertiary">Tertiary Accent</span>
+            </div>
+            <div class="swatch-hex">#788c5d</div>
+            <div class="swatch-role">Supporting visuals · nature contexts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:0">
+        <h2 style="font-size:20px">Contrast Rules</h2>
+      </div>
+      <div class="grid-2">
+        <div class="rule-card">
+          <div class="rule-dot" style="background:var(--orange)"></div>
+          <div class="rule-text"><strong>Text on Light Backgrounds</strong>Always use Dark (#141413) for readable body text on any light or white surface.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-dot" style="background:var(--blue)"></div>
+          <div class="rule-text"><strong>Text on Dark Backgrounds</strong>Always use Light (#faf9f5) for text on dark or charcoal surfaces.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-dot" style="background:var(--mid-gray)"></div>
+          <div class="rule-text"><strong>Mid Gray & Light Gray</strong>Never use these as primary text colors. Reserve for captions, labels, and UI decorations only.</div>
+        </div>
+        <div class="rule-card">
+          <div class="rule-dot" style="background:var(--green)"></div>
+          <div class="rule-text"><strong>Orange Tint for Tables</strong>Use #f4d3c7 (50% tint of Orange) for accent or totals rows in spreadsheets — never full Orange.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TYPOGRAPHY ═══════════ -->
+  <div class="section" id="sec-typography">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Typography</h2>
+        <p>Two typefaces. Clear hierarchy. Consistent application across every format.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:36px">
+        <div class="type-specimen">
+          <div class="type-specimen-header">
+            <span>Headings</span>
+            <span class="type-label">Poppins Bold</span>
+          </div>
+          <div class="type-specimen-body">
+            <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:40px;line-height:1.1;letter-spacing:-1px;color:var(--dark);margin-bottom:16px">Aa</div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--dark);letter-spacing:-0.3px;margin-bottom:8px">Poppins Bold</div>
+            <div style="font-family:var(--body-font);font-size:13px;color:var(--mid-gray);margin-bottom:16px">Used for all titles, section headers, and H1–H3 headings across presentations, documents, and spreadsheets.</div>
+            <div style="font-family:'Poppins',sans-serif;font-size:13px;letter-spacing:0.05em;color:var(--dark)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&()</div>
+          </div>
+        </div>
+        <div class="type-specimen">
+          <div class="type-specimen-header">
+            <span>Body Copy</span>
+            <span class="type-label">Lora Regular</span>
+          </div>
+          <div class="type-specimen-body">
+            <div style="font-family:'Lora',serif;font-weight:400;font-size:40px;line-height:1.1;color:var(--dark);margin-bottom:16px">Aa</div>
+            <div style="font-family:'Lora',serif;font-size:22px;font-weight:500;color:var(--dark);margin-bottom:8px">Lora Regular</div>
+            <div style="font-family:var(--body-font);font-size:13px;color:var(--mid-gray);margin-bottom:16px">Used for body paragraphs, bullets, captions, and data cells. Pairs warmth with readability.</div>
+            <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark)">ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !@#$%&()</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-header" style="margin-top:0">
+        <h2 style="font-size:20px">Type Scale & Application</h2>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--light-gray);border-radius:12px;overflow:hidden;margin-bottom:28px">
+        <div style="padding:20px 28px;background:var(--light-gray);display:flex;gap:24px;font-family:var(--heading-font);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray)">
+          <span style="width:120px">Style</span><span style="width:140px">Font / Weight</span><span style="width:80px">Size</span><span>Usage</span>
+        </div>
+        <div class="type-row" style="padding:16px 28px;display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--light-gray)">
+          <div style="width:120px"><span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:var(--dark)">H1</span></div>
+          <div style="width:140px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">Poppins Bold</div>
+          <div style="width:80px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">28pt</div>
+          <div style="font-family:var(--body-font);font-size:13px;color:var(--dark)">Document H1, dark color, optional orange bottom border</div>
+        </div>
+        <div class="type-row" style="padding:16px 28px;display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--light-gray)">
+          <div style="width:120px"><span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:18px;color:var(--dark)">H2</span></div>
+          <div style="width:140px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">Poppins Bold</div>
+          <div style="width:80px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">20pt</div>
+          <div style="font-family:var(--body-font);font-size:13px;color:var(--dark)">Document H2, dark color</div>
+        </div>
+        <div class="type-row" style="padding:16px 28px;display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--light-gray)">
+          <div style="width:120px"><span style="font-family:'Poppins',sans-serif;font-weight:700;font-size:14px;color:var(--mid-gray)">H3</span></div>
+          <div style="width:140px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">Poppins Bold</div>
+          <div style="width:80px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">14pt</div>
+          <div style="font-family:var(--body-font);font-size:13px;color:var(--dark)">Document H3, mid-gray color</div>
+        </div>
+        <div class="type-row" style="padding:16px 28px;display:flex;align-items:baseline;gap:24px;border-bottom:1px solid var(--light-gray)">
+          <div style="width:120px"><span style="font-family:'Lora',serif;font-size:14px;color:var(--dark)">Body</span></div>
+          <div style="width:140px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">Lora Regular</div>
+          <div style="width:80px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">11pt</div>
+          <div style="font-family:var(--body-font);font-size:13px;color:var(--dark)">Body paragraphs, 1.15–1.5 line spacing, dark color</div>
+        </div>
+        <div class="type-row" style="padding:16px 28px;display:flex;align-items:baseline;gap:24px">
+          <div style="width:120px"><span style="font-family:'Lora',serif;font-style:italic;font-size:12px;color:var(--mid-gray)">Caption</span></div>
+          <div style="width:140px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">Lora Regular</div>
+          <div style="width:80px;font-family:var(--body-font);font-size:12px;color:var(--mid-gray)">10pt</div>
+          <div style="font-family:var(--body-font);font-size:13px;color:var(--dark)">Image captions, footnotes, mid-gray color</div>
+        </div>
+      </div>
+
+      <div class="do-dont">
+        <div class="do-box">
+          <div class="do-header"><span>✓</span> Do</div>
+          <div class="do-body">Use Poppins Bold for all titles and section headers. Use Lora Regular for body text to maintain comfortable reading rhythm. Always maintain the heading/body contrast pairing.</div>
+        </div>
+        <div class="dont-box">
+          <div class="dont-header"><span>✕</span> Don't</div>
+          <div class="dont-body">Don't use system fonts like Arial or Inter — they break the brand voice. Don't use Lora for headings or Poppins for dense body text. Never mix weights erratically.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ LOGO ═══════════ -->
+  <div class="section" id="sec-logo">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Logo Usage</h2>
+        <p>Three approved logo configurations. Use only on approved backgrounds.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom:36px">
+        <div class="logo-variant">
+          <div class="logo-display logo-display-dark">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:36px;height:36px;background:#d97757;transform:rotate(45deg);position:relative;flex-shrink:0">
+                <div style="position:absolute;inset:7px;background:#141413"></div>
+              </div>
+              <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:#faf9f5;letter-spacing:-0.3px">Brand OS</span>
+            </div>
+          </div>
+          <div class="logo-label">
+            <div class="logo-label-name">On Dark — Primary</div>
+            <span class="tag tag-primary">Preferred</span>
+          </div>
+        </div>
+        <div class="logo-variant">
+          <div class="logo-display logo-display-light">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:36px;height:36px;background:#d97757;transform:rotate(45deg);position:relative;flex-shrink:0">
+                <div style="position:absolute;inset:7px;background:#faf9f5"></div>
+              </div>
+              <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:#141413;letter-spacing:-0.3px">Brand OS</span>
+            </div>
+          </div>
+          <div class="logo-label">
+            <div class="logo-label-name">On Light — Secondary</div>
+            <span class="tag tag-neutral">Approved</span>
+          </div>
+        </div>
+        <div class="logo-variant">
+          <div class="logo-display logo-display-orange">
+            <div style="display:flex;align-items:center;gap:14px">
+              <div style="width:36px;height:36px;background:#faf9f5;transform:rotate(45deg);position:relative;flex-shrink:0">
+                <div style="position:absolute;inset:7px;background:#d97757"></div>
+              </div>
+              <span style="font-family:'Poppins',sans-serif;font-weight:800;font-size:22px;color:#faf9f5;letter-spacing:-0.3px">Brand OS</span>
+            </div>
+          </div>
+          <div class="logo-label">
+            <div class="logo-label-name">On Orange — Special Use</div>
+            <span class="tag tag-neutral">Limited</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="do-dont">
+        <div class="do-box">
+          <div class="do-header"><span>✓</span> Do</div>
+          <div class="do-body">Maintain clear space equal to the height of the logo mark on all sides. Use only approved color configurations. Scale proportionally. Use vector files for print.</div>
+        </div>
+        <div class="dont-box">
+          <div class="dont-header"><span>✕</span> Don't</div>
+          <div class="dont-body">Never distort, rotate, or recolor the logo. Don't place on busy backgrounds, use drop shadows, or apply the brand mark without the wordmark in first appearances.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ PRESENTATIONS ═══════════ -->
+  <div class="section" id="sec-presentations">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Presentations (PPTX)</h2>
+        <p>Structure, slide types, and brand rules for PowerPoint and Keynote decks.</p>
+      </div>
+
+      <div class="grid-2" style="margin-bottom:28px">
+        <div class="card">
+          <div style="background:var(--dark);border-radius:8px;padding:20px;margin-bottom:16px;position:relative;overflow:hidden">
+            <div style="position:absolute;bottom:-10px;right:-10px;width:60px;height:60px;background:var(--orange);transform:rotate(45deg);opacity:0.3"></div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:18px;color:#faf9f5;margin-bottom:4px">Title Slide</div>
+            <div style="font-family:'Lora',serif;font-size:12px;color:rgba(250,249,245,0.5)">Subtitle text here in Lora</div>
+            <div style="position:absolute;bottom:0;left:0;right:0;height:3px;background:var(--orange)"></div>
+          </div>
+          <div class="card-title">Title Slide</div>
+          <div class="card-sub">Dark (#141413) background, Light (#faf9f5) title in Poppins Bold, orange accent bar/shape at bottom or as decoration.</div>
+        </div>
+        <div class="card">
+          <div style="background:#faf9f5;border:1px solid var(--light-gray);border-radius:8px;padding:20px;margin-bottom:16px">
+            <div style="width:40px;height:4px;background:var(--orange);margin-bottom:10px;border-radius:2px"></div>
+            <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:16px;color:var(--dark);margin-bottom:6px">Content Slide Heading</div>
+            <div style="font-family:'Lora',serif;font-size:11px;color:var(--mid-gray);line-height:1.5">Body text in Lora Regular at comfortable reading size. Accent shapes use Orange, Blue, or Green.</div>
+          </div>
+          <div class="card-title">Content Slides</div>
+          <div class="card-sub">Light (#faf9f5) background, dark body text in Lora, accent shapes/icons cycle Orange → Blue → Green.</div>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="rule-card"><div class="rule-dot" style="background:var(--orange)"></div><div class="rule-text"><strong>Slide Titles</strong>Poppins Bold. Slide body text: Lora Regular. Never mix these within a single text block.</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:var(--blue)"></div><div class="rule-text"><strong>Section Dividers</strong>Use Dark background (mirror title slide) to create a "sandwich" structure — light slides between dark dividers.</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:var(--green)"></div><div class="rule-text"><strong>Charts & Data Viz</strong>Series colors must cycle Orange → Blue → Green. Never use raw system colors (red, green, blue defaults).</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:var(--mid-gray)"></div><div class="rule-text"><strong>Accent Shapes</strong>Rectangles, lines, circles carry brand color. Keep them small and purposeful — not decorative filler.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ DOCUMENTS ═══════════ -->
+  <div class="section" id="sec-documents">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Documents (DOCX)</h2>
+        <p>Rules for Word documents, reports, memos, and written brand communications.</p>
+      </div>
+
+      <div style="background:#fff;border:1px solid var(--light-gray);border-radius:12px;padding:36px;margin-bottom:28px">
+        <div style="border-bottom:3px solid var(--orange);padding-bottom:12px;margin-bottom:24px">
+          <div style="font-family:'Poppins',sans-serif;font-weight:800;font-size:24px;color:var(--dark);letter-spacing:-0.3px">H1 — Poppins Bold 28pt</div>
+        </div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:18px;color:var(--dark);margin-bottom:12px">H2 — Poppins Bold 20pt</div>
+        <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--mid-gray);margin-bottom:12px">H3 — Poppins Bold 14pt, Mid Gray</div>
+        <div style="font-family:'Lora',serif;font-size:14px;color:var(--dark);line-height:1.65;margin-bottom:20px">Body text in Lora Regular at 11pt with 1.15–1.5 line spacing. This is the comfortable reading rhythm for professional documents. Dark (#141413) text on light backgrounds ensures maximum readability for print and screen.</div>
+        <div style="background:var(--light-gray);border-left:4px solid var(--orange);padding:14px 18px;border-radius:0 8px 8px 0;margin-bottom:16px">
+          <div style="font-family:'Lora',serif;font-size:13.5px;color:var(--dark)"><em>Callout box: Light Gray (#e8e6dc) background with left border in Orange. Use for key takeaways or important notices.</em></div>
+        </div>
+        <div style="font-family:'Lora',serif;font-size:13px;color:var(--blue)">Hyperlinks use Blue (#6a9bcc), no underline preferred.</div>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:16px;font-weight:700;margin-bottom:16px;color:var(--dark)">Table Styling</h3>
+      <div style="border-radius:10px;overflow:hidden;border:1px solid var(--light-gray)">
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--dark)">
+          <div style="padding:12px 16px;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light)">Column A</div>
+          <div style="padding:12px 16px;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light)">Column B</div>
+          <div style="padding:12px 16px;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light)">Column C</div>
+          <div style="padding:12px 16px;font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light)">Column D</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);background:#fff">
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 1</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 2</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 3</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 4</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);background:var(--light-gray)">
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 1</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 2</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 3</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 4</div>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);background:#fff">
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 1</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 2</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 3</div>
+          <div style="padding:11px 16px;font-family:'Lora',serif;font-size:13px;color:var(--dark)">Row data 4</div>
+        </div>
+      </div>
+      <p style="font-family:var(--body-font);font-size:12px;color:var(--mid-gray);margin-top:8px;font-style:italic">Header: Dark background + Light Poppins Bold text. Alternating rows: White / Light Gray.</p>
+    </div>
+  </div>
+
+  <!-- ═══════════ SPREADSHEETS ═══════════ -->
+  <div class="section" id="sec-spreadsheets">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Spreadsheets (XLSX)</h2>
+        <p>Color, font, and structure rules for Excel and Google Sheets outputs.</p>
+      </div>
+
+      <div style="border-radius:12px;overflow:hidden;border:1px solid var(--light-gray);margin-bottom:28px">
+        <div style="background:var(--dark);padding:10px 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:1px">
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light);padding:4px 8px">Project Name</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light);padding:4px 8px">Q1</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light);padding:4px 8px">Q2</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light);padding:4px 8px">Q3</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:12px;color:var(--light);padding:4px 8px">Total</div>
+        </div>
+        <div style="background:#fff;padding:0 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">Brand Campaign Alpha</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">42,100</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">55,200</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">61,400</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">158,700</div>
+        </div>
+        <div style="background:var(--light-gray);padding:0 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid #d8d6cc">Social Media Push</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid #d8d6cc">18,500</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid #d8d6cc">22,100</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid #d8d6cc">29,800</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid #d8d6cc">70,400</div>
+        </div>
+        <div style="background:#fff;padding:0 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">Partner Network</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">30,000</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">38,500</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">44,200</div>
+          <div style="font-family:'Lora',serif;font-size:13px;color:var(--dark);padding:10px 8px;border-bottom:1px solid var(--light-gray)">112,700</div>
+        </div>
+        <div style="background:#f4d3c7;padding:0 16px;display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr">
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--dark);padding:10px 8px">TOTALS</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--dark);padding:10px 8px">90,600</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--dark);padding:10px 8px">115,800</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--dark);padding:10px 8px">135,400</div>
+          <div style="font-family:'Poppins',sans-serif;font-weight:700;font-size:13px;color:var(--dark);padding:10px 8px">341,800</div>
+        </div>
+      </div>
+      <p style="font-family:var(--body-font);font-size:12px;color:var(--mid-gray);margin-bottom:24px;font-style:italic">Totals row uses Orange Tint (#f4d3c7 — 50% tint). Never use full Orange on data rows.</p>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <div class="rule-card"><div class="rule-dot" style="background:var(--dark)"></div><div class="rule-text"><strong>Header Rows</strong>Dark (#141413) fill, Light (#faf9f5) text, Poppins Bold (Arial Bold fallback).</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:var(--light-gray);border:1px solid var(--mid-gray)"></div><div class="rule-text"><strong>Alternating Data Rows</strong>White / Light Gray (#e8e6dc). Lora Regular (Georgia fallback), Dark text.</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:#f4d3c7;border:1px solid var(--orange)"></div><div class="rule-text"><strong>Totals / Accent Rows</strong>Use Light Orange Tint (#f4d3c7 — 50% tint of Orange) or an Orange border. Never full Orange.</div></div>
+        <div class="rule-card"><div class="rule-dot" style="background:var(--orange)"></div><div class="rule-text"><strong>Charts in Spreadsheets</strong>Cycle series colors Orange → Blue → Green. Never use Excel's default color scheme.</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ ASSETS ═══════════ -->
+  <div class="section" id="sec-assets">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Asset Downloads</h2>
+        <p>Official brand files for all teams, partners, and vendors. Always use the latest version.</p>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray);margin-bottom:16px">Logo Files</h3>
+      <div style="margin-bottom:28px">
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(217,119,87,0.1);color:var(--orange)">SVG</div>
+            <div>
+              <div class="asset-name">Logo — Primary Dark (SVG)</div>
+              <div class="asset-meta">Vector · 4.2 KB · Updated Mar 2026</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Logo-Primary-Dark.svg')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(106,155,204,0.1);color:var(--blue)">SVG</div>
+            <div>
+              <div class="asset-name">Logo — Light Version (SVG)</div>
+              <div class="asset-meta">Vector · 4.2 KB · Updated Mar 2026</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Logo-Light.svg')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(20,20,19,0.08);color:var(--dark)">PNG</div>
+            <div>
+              <div class="asset-name">Logo Pack — All Variants (PNG @2x)</div>
+              <div class="asset-meta">Raster · ZIP · 1.8 MB · Updated Mar 2026</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Logo-Pack-All-2x.zip')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray);margin-bottom:16px">Fonts</h3>
+      <div style="margin-bottom:28px">
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(217,119,87,0.1);color:var(--orange);font-family:'Poppins',sans-serif">TTF</div>
+            <div>
+              <div class="asset-name">Poppins — Bold & Regular (TTF)</div>
+              <div class="asset-meta">Font · ZIP · 820 KB · Google Fonts</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="fakeDownload('Poppins-Font-Pack.zip')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(120,140,93,0.1);color:var(--green);font-family:'Lora',serif">TTF</div>
+            <div>
+              <div class="asset-name">Lora — Regular & Italic (TTF)</div>
+              <div class="asset-meta">Font · ZIP · 640 KB · Google Fonts</div>
+            </div>
+          </div>
+          <button class="btn btn-secondary" onclick="fakeDownload('Lora-Font-Pack.zip')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+
+      <h3 style="font-family:var(--heading-font);font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:var(--mid-gray);margin-bottom:16px">Templates</h3>
+      <div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(217,119,87,0.1);color:var(--orange)">PPT</div>
+            <div>
+              <div class="asset-name">Presentation Master Template</div>
+              <div class="asset-meta">PPTX · 3.4 MB · Title, content & section slides</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Brand-Presentation-Template.pptx')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(106,155,204,0.1);color:var(--blue)">DOC</div>
+            <div>
+              <div class="asset-name">Document Report Template</div>
+              <div class="asset-meta">DOCX · 1.1 MB · H1–H3, body, callout styles</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Brand-Document-Template.docx')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+        <div class="asset-row">
+          <div class="asset-info">
+            <div class="asset-icon" style="background:rgba(120,140,93,0.1);color:var(--green)">XLS</div>
+            <div>
+              <div class="asset-name">Spreadsheet Branded Template</div>
+              <div class="asset-meta">XLSX · 480 KB · Header, alternating rows, chart preset</div>
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="fakeDownload('Brand-Spreadsheet-Template.xlsx')">
+            <svg width="12" height="12" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════ TOKENS ═══════════ -->
+  <div class="section" id="sec-tokens">
+    <div class="content-area">
+      <div class="section-header">
+        <h2>Design Tokens</h2>
+        <p>Copy-ready constants for PptxGenJS, Python/docx/openpyxl, and CSS.</p>
+      </div>
+
+      <div class="tabs">
+        <button class="tab active" onclick="switchTab('js', this)">JavaScript</button>
+        <button class="tab" onclick="switchTab('python', this)">Python</button>
+        <button class="tab" onclick="switchTab('css', this)">CSS Variables</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-js">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">JavaScript · PptxGenJS</span>
+            <button class="code-copy-btn" onclick="copyCode('jsCode')">Copy</button>
+          </div>
+          <pre id="jsCode"><span class="token-comment">// Brand constants — bare hex (no #) for PptxGenJS</span>
+<span class="token-key">const</span> BRAND = {
+  <span class="token-key">dark</span>:       <span class="token-string">"141413"</span>,   <span class="token-comment">// Primary text · dark backgrounds</span>
+  <span class="token-key">light</span>:      <span class="token-string">"faf9f5"</span>,   <span class="token-comment">// Light backgrounds · text on dark</span>
+  <span class="token-key">midGray</span>:   <span class="token-string">"b0aea5"</span>,   <span class="token-comment">// Captions · supporting elements</span>
+  <span class="token-key">lightGray</span>: <span class="token-string">"e8e6dc"</span>,   <span class="token-comment">// Dividers · alternating rows</span>
+  <span class="token-key">orange</span>:    <span class="token-string">"d97757"</span>,   <span class="token-comment">// Primary accent — CTAs, highlights</span>
+  <span class="token-key">blue</span>:      <span class="token-string">"6a9bcc"</span>,   <span class="token-comment">// Secondary accent — charts, links</span>
+  <span class="token-key">green</span>:     <span class="token-string">"788c5d"</span>,   <span class="token-comment">// Tertiary accent — supporting visuals</span>
+  <span class="token-key">orangeTint</span>:<span class="token-string">"f4d3c7"</span>,   <span class="token-comment">// 50% Orange tint — totals rows</span>
+
+  <span class="token-key">headingFont</span>: <span class="token-string">"Poppins"</span>,
+  <span class="token-key">bodyFont</span>:    <span class="token-string">"Lora"</span>,
+  <span class="token-key">accent</span>: [<span class="token-string">"d97757"</span>, <span class="token-string">"6a9bcc"</span>, <span class="token-string">"788c5d"</span>],  <span class="token-comment">// cycling order</span>
+};</pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-python">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">Python · docx / openpyxl</span>
+            <button class="code-copy-btn" onclick="copyCode('pyCode')">Copy</button>
+          </div>
+          <pre id="pyCode"><span class="token-comment"># Brand constants — with # prefix for Python libraries</span>
+BRAND = {
+    <span class="token-string">"dark"</span>:       <span class="token-string">"#141413"</span>,   <span class="token-comment"># Primary text · dark backgrounds</span>
+    <span class="token-string">"light"</span>:      <span class="token-string">"#faf9f5"</span>,   <span class="token-comment"># Light backgrounds · text on dark</span>
+    <span class="token-string">"mid_gray"</span>:   <span class="token-string">"#b0aea5"</span>,   <span class="token-comment"># Captions · supporting elements</span>
+    <span class="token-string">"light_gray"</span>: <span class="token-string">"#e8e6dc"</span>,   <span class="token-comment"># Dividers · alternating rows</span>
+    <span class="token-string">"orange"</span>:     <span class="token-string">"#d97757"</span>,   <span class="token-comment"># Primary accent — CTAs, highlights</span>
+    <span class="token-string">"blue"</span>:       <span class="token-string">"#6a9bcc"</span>,   <span class="token-comment"># Secondary accent — charts, links</span>
+    <span class="token-string">"green"</span>:      <span class="token-string">"#788c5d"</span>,   <span class="token-comment"># Tertiary accent — supporting visuals</span>
+    <span class="token-string">"orange_tint"</span>:<span class="token-string">"#f4d3c7"</span>,   <span class="token-comment"># 50% Orange tint — totals rows</span>
+
+    <span class="token-string">"heading_font"</span>: <span class="token-string">"Poppins"</span>,
+    <span class="token-string">"body_font"</span>:    <span class="token-string">"Lora"</span>,
+    <span class="token-string">"accent"</span>: [<span class="token-string">"#d97757"</span>, <span class="token-string">"#6a9bcc"</span>, <span class="token-string">"#788c5d"</span>],
+}</pre>
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-css">
+        <div class="code-block">
+          <div class="code-header">
+            <span class="code-lang">CSS Custom Properties</span>
+            <button class="code-copy-btn" onclick="copyCode('cssCode')">Copy</button>
+          </div>
+          <pre id="cssCode"><span class="token-comment">/* Brand Design Tokens — CSS Custom Properties */</span>
+<span class="token-key">:root</span> {
+  <span class="token-comment">/* Foundation */</span>
+  --brand-dark:        <span class="token-string">#141413</span>;
+  --brand-light:       <span class="token-string">#faf9f5</span>;
+  --brand-mid-gray:    <span class="token-string">#b0aea5</span>;
+  --brand-light-gray:  <span class="token-string">#e8e6dc</span>;
+
+  <span class="token-comment">/* Accents (cycling: orange → blue → green) */</span>
+  --brand-orange:      <span class="token-string">#d97757</span>;
+  --brand-blue:        <span class="token-string">#6a9bcc</span>;
+  --brand-green:       <span class="token-string">#788c5d</span>;
+  --brand-orange-tint: <span class="token-string">#f4d3c7</span>;
+
+  <span class="token-comment">/* Typography */</span>
+  --brand-heading-font: <span class="token-string">'Poppins'</span>, Arial, sans-serif;
+  --brand-body-font:    <span class="token-string">'Lora'</span>, Georgia, serif;
+}</pre>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // Navigation
+  function navigate(sectionId, el) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+    document.getElementById('sec-' + sectionId).classList.add('active');
+    if (el) el.classList.add('active');
+    const labels = {
+      overview:'/ Overview', colors:'/ Color Palette', typography:'/ Typography',
+      logo:'/ Logo Usage', presentations:'/ Presentations', documents:'/ Documents',
+      spreadsheets:'/ Spreadsheets', assets:'/ Asset Downloads', tokens:'/ Design Tokens'
+    };
+    document.getElementById('breadcrumb-current').textContent = labels[sectionId] || '';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+
+  // Copy hex
+  function copyHex(hex, name) {
+    navigator.clipboard.writeText(hex).then(() => {
+      showToast(name + ' copied: ' + hex);
+    }).catch(() => showToast(hex + ' — copy manually'));
+  }
+
+  // Copy code
+  function copyCode(id) {
+    const el = document.getElementById(id);
+    const text = el.innerText;
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Code snippet copied to clipboard');
+    });
+  }
+
+  // Tabs
+  function switchTab(tabId, el) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+    document.getElementById('tab-' + tabId).classList.add('active');
+  }
+
+  // Toast
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2600);
+  }
+
+  // Fake download / share
+  function fakeDownload(name) { showToast('Downloading ' + name + '…'); }
+  function shareLink() {
+    navigator.clipboard.writeText(window.location.href).then(() => {
+      showToast('Link copied to clipboard');
+    }).catch(() => showToast('Copy the URL from your browser bar'));
+  }
+  function downloadAll() { showToast('Preparing Brand Assets Pack.zip…'); }
+
+  // Keyboard shortcut hint
+  document.addEventListener('keydown', e => {
+    if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      e.preventDefault();
+      document.querySelector('.search-bar input').focus();
+      showToast('Search brand guidelines…');
+    }
+  });
+</script>
+</body>
+</html>
